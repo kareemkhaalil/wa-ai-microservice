@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WA-AI Microservice — لوحة التحكم</title>
+<style>
+  :root{--bg:#f4f7f5;--card:#fff;--ink:#13201a;--mute:#5b6b62;--line:#dce5df;--pri:#0B5D3B;--warn:#d97706;--bad:#dc2626}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,"Segoe UI",Tahoma,sans-serif;padding:20px}
+  .wrap{max-width:1120px;margin:auto}
+  h1,h2,h3{margin:0 0 10px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:860px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .inp{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;margin:4px 0 10px}
+  .btn{padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:700}
+  .btn.pri{background:var(--pri);color:#fff;border-color:var(--pri)}
+  .btn.bad{background:var(--bad);color:#fff;border-color:var(--bad)}
+  .tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#e8f5ee;color:var(--pri)}
+  .tag.warn{background:#fef3c7;color:var(--warn)}
+  .tag.bad{background:#fee2e2;color:var(--bad)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{padding:8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+  .mono{font-family:ui-monospace,Consolas,monospace;direction:ltr;display:inline-block}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="row" style="justify-content:space-between;margin-bottom:14px">
+    <h2>🤖 WA-AI Microservice — لوحة الإدارة</h2>
+    <div class="row">
+      <input class="inp" id="apiKeyInp" type="password" placeholder="أدخل API_SECRET" style="width:220px;margin:0">
+      <button class="btn pri" onclick="saveKeyAndLoad()">دخول / تحديث</button>
+    </div>
+  </div>
+  <div id="app"></div>
+</div>
+<script>
+const KEY_STORE = 'wa_ai_hub_secret';
+document.getElementById('apiKeyInp').value = localStorage.getItem(KEY_STORE) || '';
+
+async function req(path, opts = {}) {
+  const key = localStorage.getItem(KEY_STORE) || '';
+  const r = await fetch('/api' + path, {
+    ...opts,
+    headers: { 'Content-Type': 'application/json', 'x-api-key': key, ...(opts.headers || {}) }
+  });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || ('HTTP ' + r.status));
+  return d;
+}
+
+function esc(s){ return String(s||'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function saveKeyAndLoad(){ localStorage.setItem(KEY_STORE, document.getElementById('apiKeyInp').value.trim()); loadAll(); }
+
+let poll = null;
+async function loadAll(){
+  if(poll){ clearInterval(poll); poll = null; }
+  const app = document.getElementById('app');
+  try{
+    const [st, cfg, tickets, kb] = await Promise.all([req('/status'), req('/settings'), req('/tickets'), req('/kb')]);
+    const wa = st.whatsapp || {};
+    app.innerHTML = `
+      <div class="grid">
+        <div class="card">
+          <div class="row" style="justify-content:space-between">
+            <h3>📱 اتصال واتساب</h3>
+            <span class="tag ${wa.status==='CONNECTED'?'':wa.status==='QR_READY'?'warn':'bad'}">${esc(wa.status)}</span>
+          </div>
+          ${wa.deviceInfo ? `<p>الرقم المتصل: <b class="mono">${esc(wa.deviceInfo.phone)}</b></p>` : ''}
+          <p style="font-size:13px;color:var(--mute)">MCP الخارجي: <b>${st.mcp?.connected ? 'متصل (' + st.mcp.tools.length + ' أداة)' : 'غير متصل (اختياري)'}</b></p>
+          ${wa.qrCode ? `<div style="text-align:center;margin:10px 0"><img src="${wa.qrCode}" width="220" height="220"></div>` : ''}
+          <div class="row">
+            <button class="btn pri" onclick="act('/connect',{forceFresh:false})">ربط / عرض QR</button>
+            <button class="btn" onclick="act('/connect',{forceFresh:true})">QR جديد</button>
+            <button class="btn bad" onclick="act('/disconnect',{clearAuth:true})">قطع الاتصال</button>
+          </div>
+          <div class="row" style="margin-top:12px">
+            <input class="inp" id="testPhone" placeholder="رقم للتجربة" style="flex:1;margin:0">
+            <button class="btn" onclick="sendTest()">إرسال تجربة</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>⚙️ إعدادات Gemini والنشاط</h3>
+          <label>اسم النشاط</label><input class="inp" id="sTenant" value="${esc(cfg.tenant_name)}">
+          <label>Gemini API Key ${cfg.gemini_api_key_masked ? '('+esc(cfg.gemini_api_key_masked)+')' : ''}</label>
+          <input class="inp mono" type="password" id="sKey" placeholder="اتركه فارغاً للإبقاء على الحالي أو الصق AIza...">
+          <label>الموديل</label>
+          <select class="inp" id="sModel">
+            <option value="gemini-3.5-flash-lite" ${cfg.gemini_model==='gemini-3.5-flash-lite'?'selected':''}>gemini-3.5-flash-lite</option>
+            <option value="gemini-3.5-flash" ${cfg.gemini_model==='gemini-3.5-flash'?'selected':''}>gemini-3.5-flash</option>
+          </select>
+          <label>أرقام الإدارة (مفصولة بفاصلة)</label><input class="inp mono" id="sAdmins" value="${esc(cfg.admin_phones)}">
+          <label>System Prompt</label><textarea class="inp" id="sPrompt" rows="3">${esc(cfg.system_prompt)}</textarea>
+          <div class="row" style="margin-bottom:10px">
+            <label><input type="checkbox" id="sAi" ${cfg.ai_enabled==='1'?'checked':''}> تفعيل AI</label>
+            <label><input type="checkbox" id="sPolish" ${cfg.polish_admin_reply==='1'?'checked':''}> تنسيق رد الإدارة</label>
+          </div>
+          <button class="btn pri" onclick="saveCfg()">حفظ الإعدادات</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>📩 تذاكر التصعيد (${tickets.filter(t=>t.status==='open').length} مفتوحة)</h3>
+        <table><thead><tr><th>#</th><th>العميل</th><th>السؤال</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody>
+          ${tickets.map(t=>`<tr>
+            <td class="mono">#${t.id}</td>
+            <td>${esc(t.customer_name)} <span class="mono">${esc(t.customer_phone)}</span></td>
+            <td>${esc(t.question)}</td>
+            <td><span class="tag ${t.status==='open'?'warn':''}">${esc(t.status)}</span></td>
+            <td>${t.status==='open'?`<button class="btn pri" onclick="replyTkt(${t.id})">رد</button>`:esc(t.polished_reply||'')}</td>
+          </tr>`).join('') || '<tr><td colspan="5">لا توجد تذاكر</td></tr>'}
+        </tbody></table>
+      </div>
+
+      <div class="card">
+        <div class="row" style="justify-content:space-between">
+          <h3>🧠 قاعدة المعرفة RAG (${kb.length})</h3>
+          <button class="btn pri" onclick="addKb()">+ إضافة معلومة</button>
+        </div>
+        <table><thead><tr><th>التصنيف</th><th>السؤال</th><th>الإجابة</th><th></th></tr></thead><tbody>
+          ${kb.map(k=>`<tr>
+            <td>${esc(k.category)}</td><td><b>${esc(k.question)}</b></td><td>${esc(k.answer)}</td>
+            <td><button class="btn bad" onclick="delKb(${k.id})">حذف</button></td>
+          </tr>`).join('') || '<tr><td colspan="4">فارغة</td></tr>'}
+        </tbody></table>
+      </div>
+    `;
+    if(wa.status==='QR_READY'||wa.status==='INITIALIZING') poll = setInterval(loadAll, 4000);
+  }catch(e){
+    app.innerHTML = `<div class="card" style="color:var(--bad)">خطأ: ${esc(e.message)} — تأكد من إدخال API_SECRET الصحيح.</div>`;
+  }
+}
+
+async function act(p, b){ await req(p, {method:'POST', body:JSON.stringify(b)}); setTimeout(loadAll, 1200); }
+async function sendTest(){
+  const phone = document.getElementById('testPhone').value.trim();
+  await req('/send', {method:'POST', body:JSON.stringify({phone, message:'رسالة تجربة من WA-AI Microservice 🚀'})});
+  alert('تم الإرسال ✓');
+}
+async function saveCfg(){
+  await req('/settings', {method:'POST', body:JSON.stringify({
+    tenant_name: document.getElementById('sTenant').value.trim(),
+    gemini_api_key: document.getElementById('sKey').value.trim(),
+    gemini_model: document.getElementById('sModel').value,
+    admin_phones: document.getElementById('sAdmins').value.trim(),
+    system_prompt: document.getElementById('sPrompt').value.trim(),
+    ai_enabled: document.getElementById('sAi').checked ? '1' : '0',
+    polish_admin_reply: document.getElementById('sPolish').checked ? '1' : '0',
+  })});
+  alert('تم الحفظ ✓'); loadAll();
+}
+async function replyTkt(id){
+  const reply = prompt('اكتب رد الإدارة (أضف #حفظ في الآخر لتعليم البوت):');
+  if(!reply) return;
+  await req('/tickets/' + id + '/reply', {method:'POST', body:JSON.stringify({reply, saveToKb: reply.includes('#حفظ')})});
+  alert('تم التنسيق والإرسال ✓'); loadAll();
+}
+async function addKb(){
+  const question = prompt('السؤال:'); if(!question) return;
+  const answer = prompt('الإجابة المعتمدة:'); if(!answer) return;
+  await req('/kb', {method:'POST', body:JSON.stringify({question, answer})});
+  loadAll();
+}
+async function delKb(id){ if(confirm('حذف؟')){ await req('/kb/' + id, {method:'DELETE'}); loadAll(); } }
+
+if(localStorage.getItem(KEY_STORE)) loadAll();
+</script>
+</body>
+</html>
