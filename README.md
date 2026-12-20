@@ -1,52 +1,108 @@
-# WA-AI Microservice
+<div align="center">
 
-> **Part of the Manzoma Microservices Suite** — modular, production-ready open-source building blocks crafted by **Manzoma Studio**.
+<img src="./assets/banner.svg" alt="WA-AI Microservice — Manzoma Microservices Suite" width="100%" />
 
-**Plug-and-play WhatsApp + Gemini AI + Self-Learning RAG + Admin Escalation + Generic MCP Client Microservice.**
+<br /><br />
 
-A lightweight, single-binary-feel Node.js microservice you can drop next to **any** project (ERP, Clinic, Academy, E-Commerce, SaaS) to get an intelligent WhatsApp assistant, deterministic reminders, and live tool-calling — with **zero external database required** (uses Node's built-in `node:sqlite`).
+[![License: MIT](https://img.shields.io/badge/License-MIT-D4A44C?style=for-the-badge)](./LICENSE)
+[![Node.js](https://img.shields.io/badge/Node.js-22.5%2B-174E43?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Gemini AI](https://img.shields.io/badge/Gemini-3.5%20Flash%20Lite-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)](https://ai.google.dev)
+[![MCP Ready](https://img.shields.io/badge/MCP-Client%20Ready-0F766E?style=for-the-badge)](https://modelcontextprotocol.io)
+[![GitHub Stars](https://img.shields.io/github/stars/kareemkhaalil/wa-ai-microservice?style=for-the-badge&color=E8C270)](https://github.com/kareemkhaalil/wa-ai-microservice/stargazers)
+[![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-22C55E?style=for-the-badge)](https://github.com/kareemkhaalil/wa-ai-microservice/pulls)
 
-> **Using an AI coding assistant?** Point it to [`llms.txt`](./llms.txt) for an instant architecture map and integration recipes.
+**Drop-in WhatsApp + Gemini AI + Self-Learning RAG + Admin Escalation + Generic MCP Microservice**
+<br />
+*Built with zero external database dependencies by **Manzoma Studio** — ready for any ERP, clinic, academy, e-commerce store, or SaaS.*
+
+<p>
+  <a href="#-key-features">Features</a> •
+  <a href="#-architecture">Architecture</a> •
+  <a href="#-quick-start">Quick Start</a> •
+  <a href="#-real-world-use-cases">Use Cases</a> •
+  <a href="#-rest-api">REST API</a> •
+  <a href="#-contributing">Contributing</a> •
+  <a href="./llms.txt">AI Agent Guide (llms.txt)</a>
+</p>
+
+</div>
 
 ---
 
-## Architecture
+## ✨ Why WA-AI Microservice?
+
+Most WhatsApp AI bots require a heavy stack (Redis + Postgres + Vector DB + separate worker queues) just to answer FAQs and send reminders.
+
+**WA-AI Microservice** packs everything into **one lightweight Node.js service** powered by Node's built-in `node:sqlite`:
+- **Connect your WhatsApp in 10 seconds** via QR Code in the built-in Admin Dashboard.
+- **Let Gemini answer text & voice notes** strictly from your verified RAG Knowledge Base.
+- **Never hallucinate:** unknown questions automatically escalate to Admin on WhatsApp → Admin replies → Gemini polishes and delivers → add `#حفظ` and the bot learns it forever.
+- **Plug in your own backend tools** via any standard **MCP Server** with 2 lines in `.env`.
+
+> 🤖 **Using ChatGPT, Claude, Gemini, Cursor, or Antigravity?** Send it [`llms.txt`](./llms.txt) so it immediately understands the full architecture and integrates it into your app.
+
+---
+
+## 🚀 Key Features
+
+<table>
+  <tr>
+    <td width="50%">
+      <h3>💬 Production WhatsApp Engine</h3>
+      Powered by <b>Baileys v7</b>: QR pairing, Anti-Ban send queue (3–6s random pacing), <code>dedupKey</code> idempotency, <code>@lid</code> support, and <b>Voice Notes</b> understanding.
+    </td>
+    <td width="50%">
+      <h3>🧠 Self-Learning RAG (Zero Vector DB)</h3>
+      Editable Knowledge Base stored in embedded <code>node:sqlite</code>. When Admin replies to an escalated ticket with <code>#حفظ</code>, Gemini extracts a reusable Q&A card automatically.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <h3>🙋 Human Takeover Protection</h3>
+      Whenever a staff member replies manually from the linked phone, the bot automatically mutes itself in that conversation for 2 hours (configurable).
+    </td>
+    <td width="50%">
+      <h3>⏰ Zero-AI-Cost Reminders</h3>
+      Schedule exact future WhatsApp reminders via <code>POST /api/reminders</code>. Delivered deterministically by the built-in scheduler without spending a single AI token.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <h3>🔌 Generic MCP Client</h3>
+      Point <code>MCP_SERVER_COMMAND</code> to any <code>stdio</code> MCP server and Gemini automatically discovers and calls your project's live tools (orders, stock, bookings, CRM).
+    </td>
+    <td width="50%">
+      <h3>🖥️ Built-in Admin Dashboard</h3>
+      Open <code>http://localhost:3900</code> to scan QR, update your <code>Gemini API Key</code> live, answer open tickets, inspect logs, and manage your Knowledge Base.
+    </td>
+  </tr>
+</table>
+
+---
+
+## 🏗️ Architecture
 
 ```mermaid
 flowchart LR
-  User["WhatsApp User\n(Text / Voice Note)"] <--> WA["Baileys v7 Engine\n(QR, Anti-Ban Queue, @lid)"]
+  User["WhatsApp User\n(Text / Voice Note)"] <--> WA["Baileys v7 Engine\n(QR · Anti-Ban Queue · @lid)"]
   WA --> HT{"Human Takeover\n(Muted 2h?)"}
   HT -- "No" --> AI["Gemini AI Agent\n(gemini-3.5-flash-lite)"]
   AI <--> KB["SQLite RAG\n(search_kb)"]
   AI <--> MCP["Any External MCP Server\n(Your Project Tools)"]
-  AI -- "Unknown / Needs Decision" --> ESC["Escalate Ticket\nto Admin WhatsApp"]
+  AI -- "Needs Admin" --> ESC["Escalate Ticket\nto Admin WhatsApp"]
   ESC -- "Admin Reply (+ #حفظ)" --> POL["Gemini Polish &\nAuto-Save to RAG"]
   POL --> WA
-  APP["Your App / Backend"] -- "REST API (x-api-key)" --> API["Express API\n/api/send · /api/reminders · /api/kb"]
+  APP["Your Backend / App"] -- "REST API (x-api-key)" --> API["Express API\n/api/send · /api/reminders · /api/kb"]
   API --> WA
 ```
 
 ---
 
-## Key Features
+## ⚡ Quick Start
 
-- **Built-in WhatsApp (`Baileys v7`):** QR Code pairing, safe Anti-Ban send queue (3–6s random pacing), deduplication (`dedupKey`), `@lid` support, and **Voice Notes** understanding.
-- **Human Takeover (Auto-Mute):** When a human replies directly from the phone, the bot automatically mutes itself in that chat for 2 hours (configurable).
-- **Gemini AI + Lightweight RAG:** Editable Knowledge Base stored in SQLite (`node:sqlite`, zero MySQL/Redis/Vector-DB overhead).
-- **Admin Escalation & Self-Learning (`#حفظ`):**
-  1. When a question isn't in the KB, the bot opens a ticket and forwards it to Admin on WhatsApp.
-  2. Admin simply hits **Reply** on WhatsApp with a quick raw answer.
-  3. Gemini polishes the reply into a polite message and delivers it to the customer.
-  4. Adding **`#حفظ`** automatically extracts a generalized Q&A card and saves it to the RAG KB for future customers!
-- **Zero-AI-Cost Reminders:** Schedule exact future WhatsApp reminders via `POST /api/reminders` (processed deterministically without spending AI tokens).
-- **Generic MCP Client:** Point `MCP_SERVER_COMMAND` + `MCP_SERVER_ARGS` to any `stdio` MCP Server and Gemini automatically discovers and calls your project's tools.
-- **Built-in Admin Dashboard:** Ready-to-use UI at `http://localhost:3900/` to scan QR, manage `Gemini API Key`, answer tickets, and edit the Knowledge Base.
+### Option 1 — Local (Node.js 22.5+ or 24+)
 
----
-
-## Quick Start
-
-### Option 1: Local (Node.js 22.5+ or 24+)
 ```bash
 git clone https://github.com/kareemkhaalil/wa-ai-microservice.git
 cd wa-ai-microservice
@@ -54,11 +110,12 @@ cp .env.example .env
 # Edit .env and set a strong API_SECRET
 npm install
 npm run build
-npm test        # Runs built-in SQLite, RAG, ticket & reminder self-checks
-npm start       # Opens Admin UI on http://127.0.0.1:3900
+npm test        # Runs SQLite, RAG, ticket & reminder self-checks
+npm start       # Admin UI -> http://127.0.0.1:3900
 ```
 
-### Option 2: Docker
+### Option 2 — Docker
+
 ```bash
 docker build -t wa-ai-microservice .
 docker run -d \
@@ -70,26 +127,28 @@ docker run -d \
   wa-ai-microservice
 ```
 
-Open `http://localhost:3900`, enter your `API_SECRET`, add your `Gemini API Key` in Settings, and scan the WhatsApp QR Code.
+Open **`http://localhost:3900`**, enter your `API_SECRET`, paste your `Gemini API Key` in **Settings**, and scan the WhatsApp QR Code.
 
 ---
 
-## Real-World Use Cases
+## 🎯 Real-World Use Cases
 
-| Domain | How to Use WA-AI Microservice |
-|---|---|
-| **Medical Clinics & Labs** | Load clinic hours, doctor schedules & pricing into RAG. Schedule appointment reminders via `POST /api/reminders` (zero AI cost). Escalate medical questions to the clinic manager. |
-| **E-Commerce & ERP** | Connect your store's MCP server so Gemini checks live stock, order status, or invoices. Send order/delivery notifications via `POST /api/send` with `dedupKey`. |
-| **Academies & EdTech** | Answer parent FAQs automatically (Arabic text + voice notes), schedule class reminders, and escalate custom requests to coordinators with `#حفظ` self-learning. |
-| **SaaS & Customer Support** | Drop it in front of your support number. Common questions are answered from RAG; edge cases become tickets answered right from WhatsApp. |
+| Industry | How Teams Use WA-AI Microservice |
+| :--- | :--- |
+| **🏥 Clinics & Medical Labs** | Load doctor schedules, lab prep instructions & pricing into RAG. Send appointment reminders via `POST /api/reminders` at zero AI cost. Escalate medical inquiries to the clinic manager. |
+| **🛒 E-Commerce & ERP** | Connect your store's MCP server so Gemini checks live stock, order status, or invoices. Push shipping alerts via `POST /api/send` with `dedupKey`. |
+| **🎓 Academies & EdTech** | Answer parent FAQs automatically (Arabic text + voice notes), schedule class reminders, and train the bot organically using `#حفظ`. |
+| **💻 SaaS & Support Teams** | Place it in front of your support number. Routine questions are resolved from RAG; edge cases become WhatsApp tickets answered in seconds. |
 
 ---
 
-## REST API Examples
+## 📡 REST API
 
-Pass your secret in the `x-api-key: <API_SECRET>` header on all `/api/*` endpoints.
+Include `x-api-key: <API_SECRET>` in the headers of all `/api/*` requests.
 
-### 1. Send a WhatsApp Message (Immediate or Queued)
+<details open>
+<summary><b>1. Send a WhatsApp Message (cURL)</b></summary>
+
 ```bash
 curl -X POST http://127.0.0.1:3900/api/send \
   -H "Content-Type: application/json" \
@@ -102,7 +161,11 @@ curl -X POST http://127.0.0.1:3900/api/send \
   }'
 ```
 
-### 2. Schedule a Future Reminder (Zero AI Cost)
+</details>
+
+<details>
+<summary><b>2. Schedule a Future Reminder — Zero AI Cost (Node.js)</b></summary>
+
 ```javascript
 await fetch('http://127.0.0.1:3900/api/reminders', {
   method: 'POST',
@@ -119,7 +182,11 @@ await fetch('http://127.0.0.1:3900/api/reminders', {
 });
 ```
 
-### 3. Add a Knowledge Base (RAG) Entry
+</details>
+
+<details>
+<summary><b>3. Seed the RAG Knowledge Base (Python)</b></summary>
+
 ```python
 import requests
 
@@ -127,7 +194,7 @@ requests.post(
     "http://127.0.0.1:3900/api/kb",
     headers={"x-api-key": "your_strong_secret"},
     json={
-        "category": "pricing",
+        "category": "hours",
         "question": "What are your working hours?",
         "answer": "Daily from 10:00 AM to 10:00 PM.",
         "keywords": "hours open schedule time",
@@ -135,20 +202,25 @@ requests.post(
 )
 ```
 
-### 4. Connect Any External MCP Server
-Add these two lines to `.env` and restart:
+</details>
+
+<details>
+<summary><b>4. Connect Any External MCP Server (.env)</b></summary>
+
 ```env
 MCP_SERVER_COMMAND=node
 MCP_SERVER_ARGS=/absolute/path/to/your-project/dist/mcpServer.js
 ```
-All tools exposed by your MCP server are automatically prefixed (`mcp__<tool>`) and made available to Gemini during WhatsApp conversations.
 
----
+All tools exposed by your MCP server are automatically discovered, prefixed (`mcp__<tool>`), and callable by Gemini during WhatsApp chats.
 
-## API Endpoints Summary
+</details>
+
+<details>
+<summary><b>5. Full Endpoint Reference Table</b></summary>
 
 | Method | Path | Description |
-|---|---|---|
+| :--- | :--- | :--- |
 | `GET` | `/health` | Public health check (WhatsApp & MCP status) |
 | `GET` | `/api/status` | Full hub status, open tickets count, KB count |
 | `POST` | `/api/connect` | Initialize WhatsApp & generate QR code |
@@ -161,27 +233,67 @@ All tools exposed by your MCP server are automatically prefixed (`mcp__<tool>`) 
 | `POST` | `/api/tickets/:id/reply` | Reply to a ticket (with optional `saveToKb: true`) |
 | `GET` | `/api/logs` | Recent inbound/outbound message logs |
 
----
-
-## Production & Security Notes
-
-- Always set a strong random `API_SECRET` in `.env` and keep `HOST=127.0.0.1` behind a reverse proxy (Nginx/Caddy) with HTTPS if exposed.
-- Never commit `.env` or the `data/` directory (contains `hub.db` and `whatsapp-session/`).
-- WhatsApp Web (`Baileys`) is an unofficial client; always use `queued: true` for bulk messages and respect WhatsApp's anti-spam policies.
+</details>
 
 ---
 
-## About Manzoma Microservices
+## 🗺️ Roadmap
 
-**Manzoma Studio** builds focused, zero-bloat, open-source microservices designed to drop cleanly into any modern stack (ERP, clinics, academies, e-commerce, and SaaS) without heavy infrastructure lock-in.
-
-- **Philosophy:** Small surface area, embedded storage where practical, standard REST + MCP interfaces, and real-world production ergonomics.
-- **First in the suite:** `wa-ai-microservice` (WhatsApp + Gemini AI + RAG + Escalation + MCP).
+- [x] Baileys v7 WhatsApp engine with Anti-Ban queue & `@lid` support
+- [x] Gemini multimodal support (Text + Voice Notes)
+- [x] Embedded SQLite RAG + Admin Escalation + `#حفظ` self-learning
+- [x] Generic `stdio` MCP client integration
+- [ ] Optional HTTP/SSE MCP server transport
+- [ ] Outgoing webhooks on ticket creation & inbound messages
+- [ ] Multi-tenant / multi-number profile support
 
 ---
 
-## Contributing & Support
+## 🤝 Contributing
 
-If this microservice saved you time, please consider giving the repository a **Star** on GitHub and sharing your use case or feedback in **Issues / Discussions**! Pull requests are welcome.
+Contributions, bug reports, and feature ideas are warmly welcome!
 
-Crafted by **Manzoma Studio** · Licensed under the [MIT License](./LICENSE).
+1. **Fork** the repository
+2. Create your feature branch (`git checkout -b feat/amazing-feature`)
+3. Make your changes and run the test suite (`npm run build && npm test`)
+4. Commit your changes (`git commit -m "feat: add amazing feature"`)
+5. Push to your branch (`git push origin feat/amazing-feature`)
+6. Open a **Pull Request** describing what you built and why
+
+> 💡 First-time contributor? Check the [Issues](https://github.com/kareemkhaalil/wa-ai-microservice/issues) tab or open a new discussion with your use case.
+
+---
+
+## 🏛️ About Manzoma Studio
+
+**Manzoma Studio** crafts focused, zero-bloat, open-source microservices designed to drop cleanly into real-world production stacks without heavy infrastructure lock-in.
+
+- **Philosophy:** Small surface area, embedded storage where practical, standard REST + MCP interfaces, and battle-tested production ergonomics.
+
+---
+
+## 👨‍💻 Author & Contributors
+
+<div align="center">
+
+<table>
+  <tr>
+    <td align="center">
+      <a href="https://github.com/kareemkhaalil">
+        <img src="https://github.com/kareemkhaalil.png" width="88" style="border-radius:50%" alt="Kareem Khalil" />
+        <br />
+        <sub><b>Kareem Khalil</b></sub>
+      </a>
+      <br />
+      <sub>Creator & Maintainer · Manzoma Studio</sub>
+    </td>
+  </tr>
+</table>
+
+<br />
+
+**⭐ If this microservice saved you time, please give it a Star on GitHub — it helps more developers discover it!**
+
+Licensed under the [MIT License](./LICENSE).
+
+</div>

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="WA-AI Microservice by Manzoma Studio">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1312"/>
+      <stop offset="55%" stop-color="#112420"/>
+      <stop offset="100%" stop-color="#0D1917"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8C270"/>
+      <stop offset="50%" stop-color="#D4A44C"/>
+      <stop offset="100%" stop-color="#A87A28"/>
+    </linearGradient>
+    <linearGradient id="emeraldGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#174E43" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#22C55E" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#D4A44C" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="orb1" cx="20%" cy="30%" r="45%">
+      <stop offset="0%" stop-color="#1D6A5B" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#1D6A5B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb2" cx="85%" cy="75%" r="40%">
+      <stop offset="0%" stop-color="#D4A44C" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#D4A44C" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1200" height="320" rx="20" fill="url(#bg)"/>
+  <rect width="1200" height="320" rx="20" fill="url(#grid)"/>
+  <rect width="1200" height="320" rx="20" fill="url(#orb1)"/>
+  <rect width="1200" height="320" rx="20" fill="url(#orb2)"/>
+  <rect x="1" y="1" width="1198" height="318" rx="19" fill="none" stroke="url(#gold)" stroke-opacity="0.35" stroke-width="1.5"/>
+
+  <!-- Subtle bottom accent line -->
+  <rect x="120" y="294" width="960" height="2" fill="url(#emeraldGlow)"/>
+
+  <!-- Left: Manzoma Studio Geometric Emblem -->
+  <g transform="translate(88, 72)">
+    <rect x="0" y="0" width="176" height="176" rx="34" fill="#0F1F1C" stroke="url(#gold)" stroke-width="2" stroke-opacity="0.65"/>
+    <!-- Outer Octagon / Architectural Node -->
+    <polygon points="88,24 134,42 152,88 134,134 88,152 42,134 24,88 42,42" fill="none" stroke="url(#gold)" stroke-width="2.2" stroke-opacity="0.8"/>
+    <!-- Interlocking M + Signal Nodes -->
+    <path d="M52,118 L52,62 L88,96 L124,62 L124,118" fill="none" stroke="#EFE9DD" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="52" cy="62" r="5.5" fill="#22C55E"/>
+    <circle cx="124" cy="62" r="5.5" fill="#D4A44C"/>
+    <circle cx="88" cy="96" r="5.5" fill="#D4A44C"/>
+    <!-- Microservice orbit dot -->
+    <circle cx="88" cy="24" r="4" fill="#22C55E"/>
+  </g>
+
+  <!-- Right: Brand Tagline, Title & Feature Pills -->
+  <g transform="translate(304, 72)">
+    <!-- Manzoma Studio Pill -->
+    <rect x="0" y="0" width="290" height="30" rx="15" fill="#174E43" fill-opacity="0.45" stroke="#D4A44C" stroke-opacity="0.5" stroke-width="1"/>
+    <circle cx="18" cy="15" r="4.5" fill="#22C55E"/>
+    <text x="32" y="20" fill="#E8C270" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">MANZOMA MICROSERVICES SUITE</text>
+
+    <!-- Main Title -->
+    <text x="0" y="88" fill="#F8F5EE" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, sans-serif" font-size="52" font-weight="800" letter-spacing="-0.8">WA-AI Microservice</text>
+
+    <!-- Subtitle -->
+    <text x="0" y="124" fill="#B5C4BF" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, sans-serif" font-size="19" font-weight="400">Plug-and-play WhatsApp · Gemini AI · Self-Learning RAG · Admin Escalation · MCP</text>
+
+    <!-- Feature Chips -->
+    <g transform="translate(0, 148)" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="600">
+      <rect x="0" y="0" width="124" height="32" rx="10" fill="#132A25" stroke="#22C55E" stroke-opacity="0.45"/>
+      <text x="62" y="21" fill="#86EFAC" text-anchor="middle">Baileys v7</text>
+
+      <rect x="136" y="0" width="144" height="32" rx="10" fill="#132A25" stroke="#D4A44C" stroke-opacity="0.5"/>
+      <text x="208" y="21" fill="#F5D78E" text-anchor="middle">Gemini 3.5 Lite</text>
+
+      <rect x="292" y="0" width="146" height="32" rx="10" fill="#132A25" stroke="#38BDF8" stroke-opacity="0.45"/>
+      <text x="365" y="21" fill="#BAE6FD" text-anchor="middle">Zero-DB SQLite</text>
+
+      <rect x="450" y="0" width="126" height="32" rx="10" fill="#132A25" stroke="#A78BFA" stroke-opacity="0.45"/>
+      <text x="513" y="21" fill="#DDD6FE" text-anchor="middle">MCP Ready</text>
+
+      <rect x="588" y="0" width="150" height="32" rx="10" fill="#132A25" stroke="#F472B6" stroke-opacity="0.4"/>
+      <text x="663" y="21" fill="#FBCFE8" text-anchor="middle">Voice + Auto-RAG</text>
+    </g>
+  </g>
+</svg>
