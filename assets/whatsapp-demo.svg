@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 520" width="1120" height="520" role="img" aria-label="WA-AI Microservice WhatsApp Escalation & Self-Learning Demo">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050824"/>
+      <stop offset="100%" stop-color="#0B134D"/>
+    </linearGradient>
+  </defs>
+  <rect width="1120" height="520" rx="20" fill="url(#bg)"/>
+  <text x="560" y="38" fill="#E2E8F0" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700" text-anchor="middle">Live Flow: Customer Chat → Auto-Escalation → Admin Reply + #حفظ → Self-Learning RAG</text>
+
+  <!-- LEFT PHONE: CUSTOMER CHAT -->
+  <g transform="translate(36, 58)">
+    <rect width="480" height="432" rx="18" fill="#0B141A" stroke="#334155" stroke-width="1.5"/>
+    <!-- Header -->
+    <rect width="480" height="54" rx="18" fill="#1F2C34"/>
+    <rect y="36" width="480" height="18" fill="#1F2C34"/>
+    <circle cx="34" cy="27" r="16" fill="#1528F5"/>
+    <text x="34" y="32" fill="#FFF" font-family="Segoe UI, sans-serif" font-size="13" font-weight="800" text-anchor="middle">AI</text>
+    <text x="62" y="24" fill="#F8FAFC" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700">Customer WhatsApp</text>
+    <text x="62" y="41" fill="#4ADE80" font-family="Segoe UI, sans-serif" font-size="11">● WA-AI Bot Online (RAG + MCP)</text>
+
+    <!-- Msg 1: Customer asks FAQ -->
+    <rect x="170" y="72" width="290" height="42" rx="12" fill="#005C4B"/>
+    <text x="184" y="98" fill="#F8FAFC" font-family="Segoe UI, sans-serif" font-size="13">What are your working hours today?</text>
+
+    <!-- Msg 2: Bot answers from RAG -->
+    <rect x="20" y="126" width="330" height="58" rx="12" fill="#202C33"/>
+    <text x="34" y="148" fill="#60A5FA" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="700">🔍 Answered from SQLite RAG (0ms)</text>
+    <text x="34" y="168" fill="#E2E8F0" font-family="Segoe UI, sans-serif" font-size="12.5">We're open daily from 10:00 AM to 10:00 PM! 🌿</text>
+
+    <!-- Msg 3: Customer asks unknown edge case -->
+    <rect x="130" y="198" width="330" height="42" rx="12" fill="#005C4B"/>
+    <text x="144" y="224" fill="#F8FAFC" font-family="Segoe UI, sans-serif" font-size="13">Do you offer a 20% discount for corporate teams?</text>
+
+    <!-- Msg 4: Bot escalates -->
+    <rect x="20" y="252" width="340" height="58" rx="12" fill="#202C33"/>
+    <text x="34" y="274" fill="#FBBF24" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="700">⚡ Tool called: escalate_to_admin → Ticket #14</text>
+    <text x="34" y="294" fill="#E2E8F0" font-family="Segoe UI, sans-serif" font-size="12.5">I've checked with management — we'll confirm shortly!</text>
+
+    <!-- Msg 5: Polished reply arrives -->
+    <rect x="20" y="324" width="380" height="84" rx="12" fill="#1E3A5F" stroke="#3B82F6" stroke-width="1"/>
+    <text x="34" y="346" fill="#93C5FD" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="700">✨ Polished by Gemini from Admin's WhatsApp Reply</text>
+    <text x="34" y="368" fill="#F8FAFC" font-family="Segoe UI, sans-serif" font-size="12.5">Great news! Yes, we offer a 20% corporate discount</text>
+    <text x="34" y="388" fill="#F8FAFC" font-family="Segoe UI, sans-serif" font-size="12.5">for teams of 5+ members. Would you like a quote?</text>
+  </g>
+
+  <!-- CENTER ARROW -->
+  <g transform="translate(526, 236)">
+    <line x1="0" y1="24" x2="58" y2="24" stroke="#60A5FA" stroke-width="2.5" stroke-dasharray="5 4"/>
+    <polygon points="58,18 70,24 58,30" fill="#60A5FA"/>
+    <text x="34" y="10" fill="#93C5FD" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Ticket #14</text>
+  </g>
+
+  <!-- RIGHT PHONE: ADMIN WHATSAPP -->
+  <g transform="translate(604, 58)">
+    <rect width="480" height="432" rx="18" fill="#0B141A" stroke="#334155" stroke-width="1.5"/>
+    <!-- Header -->
+    <rect width="480" height="54" rx="18" fill="#1F2C34"/>
+    <rect y="36" width="480" height="18" fill="#1F2C34"/>
+    <circle cx="34" cy="27" r="16" fill="#0F766E"/>
+    <text x="34" y="32" fill="#FFF" font-family="Segoe UI, sans-serif" font-size="12" font-weight="800" text-anchor="middle">ADM</text>
+    <text x="62" y="24" fill="#F8FAFC" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700">Admin WhatsApp</text>
+    <text x="62" y="41" fill="#94A3B8" font-family="Segoe UI, sans-serif" font-size="11">Escalation &amp; Self-Learning Channel</text>
+
+    <!-- Escalation ticket -->
+    <rect x="20" y="72" width="420" height="112" rx="12" fill="#202C33" stroke="#FBBF24" stroke-opacity="0.5"/>
+    <text x="34" y="96" fill="#FBBF24" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">📩 Ticket #14 | Ahmed (+2010...482)</text>
+    <text x="34" y="118" fill="#F8FAFC" font-family="Segoe UI, sans-serif" font-size="12.5">Question: Do you offer a 20% corporate discount?</text>
+    <line x1="34" y1="132" x2="424" y2="132" stroke="#334155"/>
+    <text x="34" y="152" fill="#94A3B8" font-family="Segoe UI, sans-serif" font-size="11.5">↩️ Swipe Reply to send a polished answer.</text>
+    <text x="34" y="170" fill="#86EFAC" font-family="Segoe UI, sans-serif" font-size="11.5">💡 Add #حفظ to auto-save this answer into RAG!</text>
+
+    <!-- Admin raw reply -->
+    <rect x="120" y="200" width="340" height="68" rx="12" fill="#005C4B"/>
+    <rect x="130" y="208" width="320" height="20" rx="4" fill="#024539"/>
+    <text x="138" y="222" fill="#94A3B8" font-family="Segoe UI, sans-serif" font-size="10.5">Replying to Ticket #14</text>
+    <text x="134" y="252" fill="#F8FAFC" font-family="Segoe UI, sans-serif" font-size="13">yes 20% off for 5+ seats #حفظ</text>
+
+    <!-- Bot confirmation -->
+    <rect x="20" y="284" width="420" height="82" rx="12" fill="#132F25" stroke="#22C55E" stroke-opacity="0.6"/>
+    <text x="34" y="308" fill="#4ADE80" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">✅ Polished &amp; sent to customer (Ticket #14)</text>
+    <text x="34" y="330" fill="#BBF7D0" font-family="Segoe UI, sans-serif" font-size="12">🧠 Auto-extracted &amp; saved to SQLite RAG KB (#8):</text>
+    <text x="34" y="350" fill="#94A3B8" font-family="Segoe UI, sans-serif" font-size="11.5">"Corporate discount: 20% off for teams of 5+ members"</text>
+  </g>
+</svg>

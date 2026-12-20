@@ -4,14 +4,35 @@
   "description": "Manzoma Microservices Suite — Plug-and-play WhatsApp + Gemini AI + Self-Learning RAG + Admin Escalation + Generic MCP Client Microservice",
   "author": "Manzoma Studio",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kareemkhaalil/wa-ai-microservice.git"
+  },
+  "homepage": "https://github.com/kareemkhaalil/wa-ai-microservice#readme",
+  "bugs": {
+    "url": "https://github.com/kareemkhaalil/wa-ai-microservice/issues"
+  },
+  "bin": {
+    "wa-ai-microservice": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "public",
+    "README.md",
+    "LICENSE",
+    ".env.example",
+    "llms.txt"
+  ],
   "keywords": [
     "manzoma",
     "whatsapp",
+    "whatsapp-bot",
     "baileys",
     "gemini",
     "ai-agent",
     "rag",
     "mcp",
+    "model-context-protocol",
     "microservice",
     "sqlite",
     "chatbot"
@@ -21,7 +42,8 @@
     "build": "tsc",
     "start": "node dist/index.js",
     "dev": "tsc && node dist/index.js",
-    "test": "node dist/selfCheck.js"
+    "test": "node dist/selfCheck.js",
+    "prepublishOnly": "npm run build && npm test"
   },
   "engines": {
     "node": ">=22.5.0"

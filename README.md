@@ -30,6 +30,20 @@
 
 ---
 
+## 📸 Visual Preview
+
+### Live WhatsApp Flow (RAG + Admin Escalation + `#حفظ` Self-Learning)
+<p align="center">
+  <img src="./assets/whatsapp-demo.svg" alt="WhatsApp Escalation & Self-Learning Demo" width="100%" />
+</p>
+
+### Built-in Admin Dashboard (`http://localhost:3900`)
+<p align="center">
+  <img src="./assets/dashboard-preview.svg" alt="WA-AI Microservice Admin Dashboard" width="100%" />
+</p>
+
+---
+
 ## ✨ Why WA-AI Microservice?
 
 Most WhatsApp AI bots require a heavy stack (Redis + Postgres + Vector DB + separate worker queues) just to answer FAQs and send reminders.
@@ -101,7 +115,13 @@ flowchart LR
 
 ## ⚡ Quick Start
 
-### Option 1 — Local (Node.js 22.5+ or 24+)
+### Option 1 — Run in One Command (`npx`, after npm publish)
+
+```bash
+API_SECRET="your_strong_secret" npx wa-ai-microservice
+```
+
+### Option 2 — Local (Node.js 22.5+ or 24+)
 
 ```bash
 git clone https://github.com/kareemkhaalil/wa-ai-microservice.git
@@ -114,7 +134,7 @@ npm test        # Runs SQLite, RAG, ticket & reminder self-checks
 npm start       # Admin UI -> http://127.0.0.1:3900
 ```
 
-### Option 2 — Docker
+### Option 3 — Docker
 
 ```bash
 docker build -t wa-ai-microservice .

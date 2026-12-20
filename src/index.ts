@@ -1,5 +1,7 @@
+#!/usr/bin/env node
 import 'dotenv/config';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import express, { NextFunction, Request, Response } from 'express';
 import {
   addKbItem,
@@ -33,8 +35,9 @@ const PORT = Number(process.env.PORT || 3900);
 const HOST = process.env.HOST || '127.0.0.1';
 const API_SECRET = process.env.API_SECRET || 'change_me_to_a_strong_secret';
 
-// Serve standalone Admin Dashboard UI
-app.use(express.static(path.resolve(process.cwd(), 'public')));
+// Serve standalone Admin Dashboard UI (works both locally and via `npx wa-ai-microservice`)
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+app.use(express.static(path.resolve(__dirname, '..', 'public')));
 
 app.get('/health', (_req, res) => {
   res.json({
