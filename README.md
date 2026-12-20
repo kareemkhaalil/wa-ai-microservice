@@ -4,12 +4,12 @@
 
 <br /><br />
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-D4A44C?style=for-the-badge)](./LICENSE)
-[![Node.js](https://img.shields.io/badge/Node.js-22.5%2B-174E43?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org)
+[![License: MIT](https://img.shields.io/badge/License-MIT-1528F5?style=for-the-badge)](./LICENSE)
+[![Node.js](https://img.shields.io/badge/Node.js-22.5%2B-0B134D?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Gemini AI](https://img.shields.io/badge/Gemini-3.5%20Flash%20Lite-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)](https://ai.google.dev)
-[![MCP Ready](https://img.shields.io/badge/MCP-Client%20Ready-0F766E?style=for-the-badge)](https://modelcontextprotocol.io)
-[![GitHub Stars](https://img.shields.io/github/stars/kareemkhaalil/wa-ai-microservice?style=for-the-badge&color=E8C270)](https://github.com/kareemkhaalil/wa-ai-microservice/stargazers)
+[![MCP Ready](https://img.shields.io/badge/MCP-Client%20Ready-0284C7?style=for-the-badge)](https://modelcontextprotocol.io)
+[![GitHub Stars](https://img.shields.io/github/stars/kareemkhaalil/wa-ai-microservice?style=for-the-badge&color=3B82F6)](https://github.com/kareemkhaalil/wa-ai-microservice/stargazers)
 [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-22C55E?style=for-the-badge)](https://github.com/kareemkhaalil/wa-ai-microservice/pulls)
 
 **Drop-in WhatsApp + Gemini AI + Self-Learning RAG + Admin Escalation + Generic MCP Microservice**
@@ -265,6 +265,10 @@ Contributions, bug reports, and feature ideas are warmly welcome!
 ---
 
 ## 🏛️ About Manzoma Studio
+
+<p>
+  <img src="./assets/manzoma-logo.png" alt="Manzoma — منظومة" height="44" />
+</p>
 
 **Manzoma Studio** crafts focused, zero-bloat, open-source microservices designed to drop cleanly into real-world production stacks without heavy infrastructure lock-in.
 
