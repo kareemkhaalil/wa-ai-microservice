@@ -1,11 +1,12 @@
 # WA-AI Microservice (Manzoma Microservices Suite) — AI & Coding Agent Guide (llms.txt)
 
 > Built by **Manzoma Studio** as part of the **Manzoma Open-Source Microservices Suite**.
+> **Unofficial:** WhatsApp connectivity uses Baileys, an unofficial client library. This is not an official WhatsApp API, it is against WhatsApp's Terms of Service, and connected numbers can be rate-limited, restricted or banned. Describe it to users that way.
 > This file helps AI assistants (ChatGPT, Claude, Gemini, Cursor, Antigravity, Copilot, etc.) immediately understand this repository so they can explain it, deploy it, or integrate it into a user's project accurately.
 
 ## What This Project Is
 `wa-ai-microservice` is a standalone, self-hosted Node.js (22.5+) TypeScript microservice that provides:
-1. **WhatsApp Connectivity (`@whiskeysockets/baileys` v7):** QR pairing, Anti-Ban send queue (3–6s pacing), `dedupKey` idempotency, `@lid` handling, and Voice Note transcription/understanding via Gemini multimodal input.
+1. **WhatsApp Connectivity (`@whiskeysockets/baileys` v7):** QR pairing, a serialized send queue (3–6s pacing between sends), `dedupKey` idempotency, `@lid` handling, and voice-note understanding via Gemini multimodal input.
 2. **Gemini AI Agent (`@google/genai`):** Multi-turn session memory, function calling, default model `gemini-3.5-flash-lite` (configurable live from Admin UI).
 3. **Zero-Dependency SQLite RAG (`node:sqlite`):** Stored in `data/hub.db` (`kb`, `tickets`, `sessions`, `reminders`, `logs`, `settings`). No external DB or vector store needed.
 4. **Admin Escalation + Self-Learning (`#حفظ`):** Unknown questions trigger `escalate_to_admin`, forwarding a ticket to Admin's WhatsApp. Replying to that message polishes the answer with Gemini and sends it back; adding `#حفظ` extracts a generalized Q&A card into the RAG table.
@@ -15,7 +16,7 @@
 
 ## Repository Map
 - `src/index.ts` — Express REST API (`/health`, `/api/*`), `x-api-key` auth middleware, static Admin UI hosting.
-- `src/whatsapp.ts` — Baileys v7 socket lifecycle, QR code generation, Anti-Ban queue, Human Takeover, incoming text/voice routing, Admin ticket reply handling.
+- `src/whatsapp.ts` — Baileys v7 socket lifecycle, QR code generation, send queue, Human Takeover, incoming text/voice routing, Admin ticket reply handling.
 - `src/aiAgent.ts` — Gemini agent loop (up to 4 tool turns), built-in `search_kb` and `escalate_to_admin` tools, external MCP tool dispatch, `polishAdminReply`, `extractKbFromTicket`.
 - `src/db.ts` — `node:sqlite` schema & queries (`settings`, `kb`, `tickets`, `sessions`, `logs`, `reminders`).
 - `src/mcpClient.ts` — Optional `stdio` MCP client adapter converting MCP tool schemas to Gemini `FunctionDeclaration`s.
