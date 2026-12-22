@@ -12,7 +12,7 @@
 [![GitHub Stars](https://img.shields.io/github/stars/kareemkhaalil/wa-ai-microservice?style=for-the-badge&color=3B82F6)](https://github.com/kareemkhaalil/wa-ai-microservice/stargazers)
 [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-22C55E?style=for-the-badge)](https://github.com/kareemkhaalil/wa-ai-microservice/pulls)
 
-**Drop-in WhatsApp + Gemini AI + Self-Learning RAG + Admin Escalation + Generic MCP Microservice**
+**WhatsApp + Gemini AI + SQLite Keyword Retrieval + Admin Escalation + Generic MCP Microservice**
 <br />
 *Built with zero external database dependencies by **Manzoma Studio** — ready for any ERP, clinic, academy, e-commerce store, or SaaS.*
 
@@ -40,10 +40,10 @@
   <img src="./assets/wa-ai-dashboard.png" alt="WA-AI Microservice admin dashboard: WhatsApp connection status, settings, open tickets and the RAG knowledge base" width="100%" />
 </p>
 
-### WhatsApp flow: escalation and `#حفظ` self-learning
+### WhatsApp flow: escalation and `#حفظ` knowledge capture
 
 <p align="center">
-  <img src="./assets/whatsapp-demo.svg" alt="Illustration of the escalation and self-learning flow" width="100%" />
+  <img src="./assets/whatsapp-demo.svg" alt="Illustration of the escalation and knowledge capture flow" width="100%" />
 </p>
 
 <sub>An illustration of the flow, not a screenshot of a live conversation.</sub>
@@ -73,7 +73,7 @@ Most WhatsApp AI bots need a heavy stack (Redis + Postgres + a vector DB + a sep
       Powered by <b>Baileys v7</b>: QR pairing, a serialized send queue that spaces messages 3–6s apart, <code>dedupKey</code> idempotency, <code>@lid</code> support, and <b>voice-note</b> understanding.
     </td>
     <td width="50%">
-      <h3>🧠 Self-Learning RAG (no vector DB)</h3>
+      <h3>🧠 SQLite Keyword Retrieval (no vector DB)</h3>
       Knowledge base stored in embedded <code>node:sqlite</code> and retrieved by keyword scoring, not embeddings. When an admin replies to an escalated ticket with <code>#حفظ</code>, Gemini turns the exchange into a reusable Q&amp;A entry.
     </td>
   </tr>
@@ -280,7 +280,7 @@ All tools exposed by your MCP server are automatically discovered, prefixed (`mc
 
 - [x] Baileys v7 WhatsApp engine with a serialized send queue & `@lid` support
 - [x] Gemini multimodal support (Text + Voice Notes)
-- [x] Embedded SQLite RAG + Admin Escalation + `#حفظ` self-learning
+- [x] Embedded SQLite knowledge base + admin escalation + `#حفظ` knowledge capture
 - [x] Generic `stdio` MCP client integration
 - [ ] Optional HTTP/SSE MCP server transport
 - [ ] Outgoing webhooks on ticket creation & inbound messages
@@ -309,9 +309,9 @@ Contributions, bug reports, and feature ideas are warmly welcome!
   <img src="./assets/manzoma-logo.png" alt="Manzoma — منظومة" height="44" />
 </p>
 
-**Manzoma Studio** crafts focused, zero-bloat, open-source microservices designed to drop cleanly into real-world production stacks without heavy infrastructure lock-in.
+**Manzoma Studio** builds focused, small, open-source microservices that fit into an existing stack without heavy infrastructure lock-in.
 
-- **Philosophy:** Small surface area, embedded storage where practical, standard REST + MCP interfaces, and battle-tested production ergonomics.
+- **Philosophy:** Small surface area, embedded storage where practical, standard REST + MCP interfaces, and as few moving parts as possible.
 
 ---
 
