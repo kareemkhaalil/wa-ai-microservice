@@ -28,31 +28,37 @@
 
 </div>
 
+> **Not an official WhatsApp API.** This service talks to WhatsApp through [Baileys](https://github.com/WhiskeySockets/Baileys), an unofficial client library that implements the WhatsApp Web protocol. It is not affiliated with, endorsed by, or supported by WhatsApp or Meta, and connecting this way is against WhatsApp's Terms of Service. WhatsApp can rate-limit, restrict or ban the number you connect. Use it at your own risk, on a number you can afford to lose. If you need a supported integration, use the official WhatsApp Business Platform (Cloud API).
+
 ---
 
 ## 📸 Visual Preview
 
-### Live WhatsApp Flow (RAG + Admin Escalation + `#حفظ` Self-Learning)
+### Built-in Admin Dashboard (`http://localhost:3900`)
+
 <p align="center">
-  <img src="./assets/whatsapp-demo.svg" alt="WhatsApp Escalation & Self-Learning Demo" width="100%" />
+  <img src="./assets/wa-ai-dashboard.png" alt="WA-AI Microservice admin dashboard: WhatsApp connection status, settings, open tickets and the RAG knowledge base" width="100%" />
 </p>
 
-### Built-in Admin Dashboard (`http://localhost:3900`)
+### WhatsApp flow: escalation and `#حفظ` self-learning
+
 <p align="center">
-  <img src="./assets/dashboard-preview.svg" alt="WA-AI Microservice Admin Dashboard" width="100%" />
+  <img src="./assets/whatsapp-demo.svg" alt="Illustration of the escalation and self-learning flow" width="100%" />
 </p>
+
+<sub>An illustration of the flow, not a screenshot of a live conversation.</sub>
 
 ---
 
 ## ✨ Why WA-AI Microservice?
 
-Most WhatsApp AI bots require a heavy stack (Redis + Postgres + Vector DB + separate worker queues) just to answer FAQs and send reminders.
+Most WhatsApp AI bots need a heavy stack (Redis + Postgres + a vector DB + a separate worker) just to answer FAQs and send reminders.
 
-**WA-AI Microservice** packs everything into **one lightweight Node.js service** powered by Node's built-in `node:sqlite`:
-- **Connect your WhatsApp in 10 seconds** via QR Code in the built-in Admin Dashboard.
-- **Let Gemini answer text & voice notes** strictly from your verified RAG Knowledge Base.
-- **Never hallucinate:** unknown questions automatically escalate to Admin on WhatsApp → Admin replies → Gemini polishes and delivers → add `#حفظ` and the bot learns it forever.
-- **Plug in your own backend tools** via any standard **MCP Server** with 2 lines in `.env`.
+**WA-AI Microservice** keeps all of it in one Node.js process, using Node's built-in `node:sqlite`:
+- **Connect by QR code** from the built-in Admin Dashboard.
+- **Let Gemini answer text and voice notes.** The system prompt restricts it to your knowledge base and the MCP tools you connect.
+- **Grounded answers:** when the answer is not in the knowledge base, the bot opens a ticket and forwards it to an admin on WhatsApp. The admin replies from WhatsApp, Gemini tidies the wording, and adding `#حفظ` saves the exchange as a knowledge-base entry.
+- **Plug in your own backend tools** through any `stdio` MCP server, configured with two variables in `.env`.
 
 > 🤖 **Using ChatGPT, Claude, Gemini, Cursor, or Antigravity?** Send it [`llms.txt`](./llms.txt) so it immediately understands the full architecture and integrates it into your app.
 
@@ -63,32 +69,32 @@ Most WhatsApp AI bots require a heavy stack (Redis + Postgres + Vector DB + sepa
 <table>
   <tr>
     <td width="50%">
-      <h3>💬 Production WhatsApp Engine</h3>
-      Powered by <b>Baileys v7</b>: QR pairing, Anti-Ban send queue (3–6s random pacing), <code>dedupKey</code> idempotency, <code>@lid</code> support, and <b>Voice Notes</b> understanding.
+      <h3>💬 WhatsApp Engine</h3>
+      Powered by <b>Baileys v7</b>: QR pairing, a serialized send queue that spaces messages 3–6s apart, <code>dedupKey</code> idempotency, <code>@lid</code> support, and <b>voice-note</b> understanding.
     </td>
     <td width="50%">
-      <h3>🧠 Self-Learning RAG (Zero Vector DB)</h3>
-      Editable Knowledge Base stored in embedded <code>node:sqlite</code>. When Admin replies to an escalated ticket with <code>#حفظ</code>, Gemini extracts a reusable Q&A card automatically.
+      <h3>🧠 Self-Learning RAG (no vector DB)</h3>
+      Knowledge base stored in embedded <code>node:sqlite</code> and retrieved by keyword scoring, not embeddings. When an admin replies to an escalated ticket with <code>#حفظ</code>, Gemini turns the exchange into a reusable Q&amp;A entry.
     </td>
   </tr>
   <tr>
     <td width="50%">
       <h3>🙋 Human Takeover Protection</h3>
-      Whenever a staff member replies manually from the linked phone, the bot automatically mutes itself in that conversation for 2 hours (configurable).
+      When someone replies manually from the linked phone, the bot mutes itself in that chat for 2 hours (<code>human_mute_minutes</code>). Direct chats only: the bot does not answer in groups.
     </td>
     <td width="50%">
-      <h3>⏰ Zero-AI-Cost Reminders</h3>
-      Schedule exact future WhatsApp reminders via <code>POST /api/reminders</code>. Delivered deterministically by the built-in scheduler without spending a single AI token.
+      <h3>⏰ Reminders Without AI Cost</h3>
+      Schedule future WhatsApp reminders via <code>POST /api/reminders</code>. A 30-second loop picks up due rows from SQLite and sends them without calling Gemini.
     </td>
   </tr>
   <tr>
     <td width="50%">
       <h3>🔌 Generic MCP Client</h3>
-      Point <code>MCP_SERVER_COMMAND</code> to any <code>stdio</code> MCP server and Gemini automatically discovers and calls your project's live tools (orders, stock, bookings, CRM).
+      Point <code>MCP_SERVER_COMMAND</code> at any <code>stdio</code> MCP server and Gemini automatically discovers and calls your project's live tools (orders, stock, bookings, CRM).
     </td>
     <td width="50%">
       <h3>🖥️ Built-in Admin Dashboard</h3>
-      Open <code>http://localhost:3900</code> to scan QR, update your <code>Gemini API Key</code> live, answer open tickets, inspect logs, and manage your Knowledge Base.
+      Open <code>http://localhost:3900</code> to scan the QR code, set the <code>Gemini API Key</code> live, answer open tickets, read logs, and manage the knowledge base.
     </td>
   </tr>
 </table>
@@ -99,7 +105,7 @@ Most WhatsApp AI bots require a heavy stack (Redis + Postgres + Vector DB + sepa
 
 ```mermaid
 flowchart LR
-  User["WhatsApp User\n(Text / Voice Note)"] <--> WA["Baileys v7 Engine\n(QR · Anti-Ban Queue · @lid)"]
+  User["WhatsApp User\n(Text / Voice Note)"] <--> WA["Baileys v7 Engine\n(QR · Send Queue · @lid)"]
   WA --> HT{"Human Takeover\n(Muted 2h?)"}
   HT -- "No" --> AI["Gemini AI Agent\n(gemini-3.5-flash-lite)"]
   AI <--> KB["SQLite RAG\n(search_kb)"]
@@ -111,17 +117,22 @@ flowchart LR
   API --> WA
 ```
 
+### What the send queue actually does
+
+- `POST /api/send` with `queued: true` appends to an **in-memory FIFO**. One message is sent at a time, with a random **3–6 second gap** between sends.
+- That queue lives in process memory, so a restart drops anything still waiting in it. Use the direct (non-queued) path, or your own retry, if a message must not be lost.
+- `dedupKey` is checked against the SQLite `logs` table (unique index), so the same key is not sent twice, including across restarts.
+- A failed send is **not retried automatically**: the API returns the error and the attempt is logged with status `FAILED`.
+- If the WhatsApp connection drops, the Baileys socket reconnects on its own: up to 8 attempts with a growing delay (3s × attempt, capped at 30s). A logout needs a new QR scan.
+- Reminders are a separate path: a 30-second loop reads due rows from SQLite and sends them one at a time, 3 seconds apart.
+
 ---
 
 ## ⚡ Quick Start
 
-### Option 1 — Run in One Command (`npx`, after npm publish)
+Requires **Node.js 22.5 or newer** (for the built-in `node:sqlite` module). On Node 22 it prints an `ExperimentalWarning` for SQLite on startup; that is expected.
 
-```bash
-API_SECRET="your_strong_secret" npx wa-ai-microservice
-```
-
-### Option 2 — Local (Node.js 22.5+ or 24+)
+### Option 1 — Local (Node.js 22.5+ or 24+)
 
 ```bash
 git clone https://github.com/kareemkhaalil/wa-ai-microservice.git
@@ -134,7 +145,7 @@ npm test        # Runs SQLite, RAG, ticket & reminder self-checks
 npm start       # Admin UI -> http://127.0.0.1:3900
 ```
 
-### Option 3 — Docker
+### Option 2 — Docker
 
 ```bash
 docker build -t wa-ai-microservice .
@@ -147,7 +158,15 @@ docker run -d \
   wa-ai-microservice
 ```
 
-Open **`http://localhost:3900`**, enter your `API_SECRET`, paste your `Gemini API Key` in **Settings**, and scan the WhatsApp QR Code.
+### Option 3 — One command (`npx`, once the package is published to npm)
+
+```bash
+API_SECRET="your_strong_secret" npx wa-ai-microservice
+```
+
+> The package is not published to npm yet. Use Option 1 or Option 2 until the first release.
+
+Open **`http://localhost:3900`**, enter your `API_SECRET`, paste your `Gemini API Key` in **Settings**, and scan the WhatsApp QR Code. The server binds to `127.0.0.1` by default; set `HOST=0.0.0.0` to reach it from another machine.
 
 ---
 
@@ -245,7 +264,7 @@ All tools exposed by your MCP server are automatically discovered, prefixed (`mc
 | `GET` | `/api/status` | Full hub status, open tickets count, KB count |
 | `POST` | `/api/connect` | Initialize WhatsApp & generate QR code |
 | `POST` | `/api/disconnect` | Disconnect (`{ "clearAuth": true }` to reset session) |
-| `POST` | `/api/send` | Send immediate or Anti-Ban queued message |
+| `POST` | `/api/send` | Send a message, immediately or through the send queue |
 | `GET/POST` | `/api/reminders` | List or schedule deterministic future reminders |
 | `GET/POST` | `/api/settings` | Read (masked key) or update runtime settings |
 | `GET/POST/DELETE` | `/api/kb` | Manage RAG Knowledge Base entries |
@@ -259,7 +278,7 @@ All tools exposed by your MCP server are automatically discovered, prefixed (`mc
 
 ## 🗺️ Roadmap
 
-- [x] Baileys v7 WhatsApp engine with Anti-Ban queue & `@lid` support
+- [x] Baileys v7 WhatsApp engine with a serialized send queue & `@lid` support
 - [x] Gemini multimodal support (Text + Voice Notes)
 - [x] Embedded SQLite RAG + Admin Escalation + `#حفظ` self-learning
 - [x] Generic `stdio` MCP client integration
