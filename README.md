@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/banner.svg" alt="WA-AI Microservice — Manzoma Microservices Suite" width="100%" />
+<img src="./assets/manzoma-banner.svg" alt="WA-AI Microservice — Manzoma Microservices Suite" width="100%" />
 
 <br /><br />
 
